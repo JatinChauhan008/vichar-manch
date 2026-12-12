@@ -23,8 +23,16 @@ PHONES = [  # (digits for links, display)
     ("8796257902", "+91 87962 57902"),
 ]
 WHATSAPP = "918169184646"  # number used by WhatsApp buttons & enquiry form
-YOUTUBE = "https://www.youtube.com/@Vicharmanchnukkadteam"
-SITE_URL = "https://vicharmanchnukkadnatak.in"  # change if a custom domain is added
+YOUTUBE = "https://www.youtube.com/@Vicharmanchnukkadnatakteam"
+YOUTUBE_HANDLE = "@" + YOUTUBE.rsplit("@", 1)[1]
+# Official social profiles (#23). Used in the search-engine data on every page.
+INSTAGRAM = "https://www.instagram.com/vicharmanch04/"
+LINKEDIN = "https://www.linkedin.com/company/145587917/"
+SITE_URL = "https://vicharmanchnukkadnatak.in"  # the live address (custom domain on GitHub Pages)
+
+# ---- Google -----------------------------------------------------------------
+GTM_ID = "GTM-5HQBZFD5"  # Google Tag Manager container (#20); set GA4 up inside GTM. "" = off
+GOOGLE_VERIFY_FILE = "google7fe1259635d86cc8.html"  # Search Console ownership file (#19)
 
 STATS = [("150+", "Trained artists"), ("150+", "Cities across India"),
          ("20–30 min", "Per performance"), ("Multilingual", "Hindi, English & local languages")]
@@ -42,33 +50,43 @@ CLIENTS = [
 #   title - shown under the thumbnail
 #   about - one short line on what the video is about / what it is for
 #   tag   - (optional) short label used where videos appear on other pages
+#   uploaded, duration - (optional) from YouTube; let Google show the video in search
 # The Videos page shows every entry, in this order (newest first).
 VIDEO_LIST = [
-    {"url": "https://youtu.be/ZhKOpwPU5Lg", "title": "Where Values Come Alive",
+    {"url": "https://youtu.be/ZhKOpwPU5Lg", "uploaded": "2026-11-04T18:55:21-08:00", "duration": "PT21M10S",
+     "title": "Where Values Come Alive",
      "about": "Company values like honesty, respect and teamwork brought to life for the Hindustan Platinum team.",
      "tag": "Hindustan Platinum · values & culture play"},
-    {"url": "https://youtu.be/qHWdW-m7j_0", "title": "Women Safety Awareness Play",
+    {"url": "https://youtu.be/qHWdW-m7j_0", "uploaded": "2026-11-04T06:35:30-08:00", "duration": "PT13M15S",
+     "title": "Women Safety Awareness Play",
      "about": "A rehearsal of our women's safety play: why speaking up matters and how everyone can help.",
      "tag": "Rehearsal"},
-    {"url": "https://youtu.be/gt7EYAoapiI", "title": "POSH Awareness Play",
+    {"url": "https://youtu.be/gt7EYAoapiI", "uploaded": "2026-11-04T06:08:12-08:00", "duration": "PT19M35S",
+     "title": "POSH Awareness Play",
      "about": "POSH for Aditya Birla Group: recognising harassment, speaking up and building a respectful workplace.",
      "tag": "Aditya Birla Group"},
-    {"url": "https://youtu.be/7sW5ql3PZnI", "title": "Swachhta Abhiyan Nukkad Natak",
+    {"url": "https://youtu.be/7sW5ql3PZnI", "uploaded": "2026-11-01T06:54:37-08:00", "duration": "PT18M28S",
+     "title": "Swachhta Abhiyan Nukkad Natak",
      "about": "A street play on cleanliness: right waste disposal, wet and dry segregation, clean neighbourhoods.",
      "tag": "Cleanliness awareness"},
-    {"url": "https://youtu.be/ywnGltRBOvc", "title": "Cleanliness Awareness Campaign",
+    {"url": "https://youtu.be/ywnGltRBOvc", "uploaded": "2026-10-26T04:34:52-07:00", "duration": "PT10M21S",
+     "title": "Cleanliness Awareness Campaign",
      "about": "A public awareness campaign on cleanliness, performed as a nukkad natak.",
      "tag": "Cleanliness awareness"},
-    {"url": "https://youtu.be/T2Czo59FmxE", "title": "Corporate Nukkad Natak – POSH",
+    {"url": "https://youtu.be/T2Czo59FmxE", "uploaded": "2026-10-25T22:30:11-07:00", "duration": "PT13M52S",
+     "title": "Corporate Nukkad Natak – POSH",
      "about": "A corporate POSH awareness performance for the John Cockerill team.",
      "tag": "John Cockerill"},
-    {"url": "https://youtu.be/_SdzBek0SfM", "title": "Vichar Manch Short Film",
+    {"url": "https://youtu.be/_SdzBek0SfM", "uploaded": "2026-10-25T22:21:29-07:00", "duration": "PT13M55S",
+     "title": "Vichar Manch Short Film",
      "about": "A short film featuring Vichar Manch artists, bringing a story to life through theatre and cinema.",
      "tag": "Short film"},
-    {"url": "https://youtu.be/WOdQNi8D4rE", "title": "POSH Awareness Nukkad Natak",
+    {"url": "https://youtu.be/WOdQNi8D4rE", "uploaded": "2026-10-22T02:17:45-07:00", "duration": "PT8M49S",
+     "title": "POSH Awareness Nukkad Natak",
      "about": "POSH awareness for corporate professionals: workplace safety, boundaries and respectful behaviour.",
      "tag": "Hindustan Platinum"},
-    {"url": "https://youtu.be/mkxtY8oDsKo", "title": "POSH Awareness Nukkad Natak",
+    {"url": "https://youtu.be/mkxtY8oDsKo", "uploaded": "2026-10-22T02:17:17-07:00", "duration": "PT8M2S",
+     "title": "POSH Awareness Nukkad Natak",
      "about": "A POSH awareness performance at Hindustan Platinum for corporate and white-collar teams.",
      "tag": "Hindustan Platinum"},
 ]
@@ -128,7 +146,8 @@ SERVICES = [
         "icon": "helmet",
         "img": "john-cockerill.jpg",
         "short": "Working at height, confined space, LOTO, vehicle movement, fire safety, housekeeping and PPE — acted out where the risk actually lives.",
-        "seo": "Safety nukkad natak for plants, mines and factories: working at height, confined space, lockout-tagout, fire safety and PPE awareness street plays across India.",
+        "seo_title": "Industrial Safety Nukkad Natak – Plant & Mine Safety Plays",
+        "seo": "Industrial safety nukkad natak for plants, mines and factories: working at height, confined space, LOTO, fire safety and PPE awareness street plays across India.",
         "intro": [
             "Safety rules are usually known. What fails is the moment someone decides a shortcut is fine “just this once”. Our safety plays put that moment in front of the workforce — the skipped harness, the bypassed lock, the missing permit — and show what follows, in a language and setting every worker recognises.",
             "Performances happen right on site: at the gate, in the canteen, near the shop floor or in an open yard. No stage, no sound rig, no disruption to operations.",
@@ -146,7 +165,8 @@ SERVICES = [
         "icon": "truck",
         "img": "bpcl-mumbai-refinery.jpg",
         "short": "Safe loading and unloading, driving discipline and site rules for contract workers, drivers and transporters.",
-        "seo": "Road safety street plays and contractor safety awareness for drivers, transporters and contract workers at plants, refineries and logistics sites.",
+        "seo_title": "Road Safety Nukkad Natak & Contractor Safety Awareness",
+        "seo": "Road safety nukkad natak and contractor safety awareness for drivers, transporters and contract workers at plants, refineries and logistics sites in India.",
         "intro": [
             "Contract workers and drivers are often the hardest group to reach — they rotate, they work odd hours, and classroom sessions rarely land. A short, loud, funny play at the truck bay or the main gate does.",
             "We build each play around your own site rules — speed limits, reversing, parking, loading bays, seat belts, fatigue and drink-driving — so the message is specific, not generic.",
@@ -163,7 +183,8 @@ SERVICES = [
         "icon": "hand",
         "img": "plant-hall-performance-1.jpg",
         "short": "Stop-work authority, near-miss reporting, speaking up and looking out for co-workers.",
-        "seo": "Behaviour-based safety theatre: stop-work authority, near-miss reporting and speaking-up culture plays for industrial and corporate teams.",
+        "seo_title": "Behaviour Based Safety (BBS) Plays – Safety Culture Theatre",
+        "seo": "Behaviour based safety (BBS) theatre: stop-work authority, near-miss reporting and speaking-up safety culture plays for industrial and corporate teams.",
         "intro": [
             "Most incidents are preceded by someone who noticed something and stayed quiet. Behavioural safety plays focus on that silence — why people hesitate to stop a job, report a near miss or correct a senior — and make speaking up feel normal.",
             "The audience recognises their own workplace in the characters, laughs at the excuses, and leaves with simple phrases they can actually use on the floor.",
@@ -180,7 +201,8 @@ SERVICES = [
         "icon": "shield",
         "img": "aditya-birla-seamex.jpg",
         "short": "POSH, workplace behaviour, values, cyber, financial and vigilance awareness for offices and plants.",
-        "seo": "POSH awareness nukkad natak and corporate awareness plays on workplace behaviour, values, cyber safety, financial awareness and vigilance for employees.",
+        "seo_title": "POSH Awareness Nukkad Natak & Corporate Awareness Programs",
+        "seo": "POSH awareness nukkad natak and corporate awareness programs on workplace harassment, behaviour, values, cyber safety and vigilance for employees.",
         "intro": [
             "Sensitive topics like POSH are hard to discuss in a training room. Theatre lets employees see a situation from the outside — what crosses a line, how it feels to the person on the receiving end, and what the right response and reporting route look like — without anyone feeling singled out.",
             "We have performed POSH awareness plays for teams at Aditya Birla Group, Hindustan Platinum and John Cockerill, and values-and-culture plays for Hindustan Platinum.",
@@ -200,7 +222,8 @@ SERVICES = [
         "icon": "megaphone",
         "img": "team-dhol.jpg",
         "short": "Swachhta, water conservation, health, women safety and other public campaigns for government, CSR and NGOs.",
-        "seo": "Social awareness street plays for government, CSR and NGO campaigns: Swachhta, Jal Sanrakshan, health and hygiene, women safety and environment.",
+        "seo_title": "CSR, Government & Social Awareness Campaigns – Nukkad Natak",
+        "seo": "CSR nukkad natak and government awareness campaigns for public, NGO and community programmes: Swachhta, Jal Sanrakshan, health, women safety and environment.",
         "intro": [
             "Nukkad natak was born on the street, and it is still the fastest way to gather a crowd and hold its attention. We perform in markets, bastis, schools, villages and public spaces to carry a campaign message directly to the people it is meant for.",
             "We have performed awareness programmes on Swachhta (cleanliness), Jal Sanrakshan (water conservation) and other social causes, including projects associated with the Delhi Government and the Government of India.",
@@ -218,7 +241,8 @@ SERVICES = [
         "icon": "spark",
         "img": "stage-performance-1.jpg",
         "short": "Theatre-led brand activations, role plays, interactive shows and themed performances for events.",
-        "seo": "Brand promotion street plays, BTL theatre activations, corporate role plays and interactive themed performances for employee engagement.",
+        "seo_title": "Brand Promotion Street Plays & Corporate Theatre",
+        "seo": "Brand promotion street plays, BTL theatre activations, corporate role plays and interactive performances for employee engagement activities.",
         "intro": [
             "A live performance stops people in a way a banner or a flyer cannot. We write short, energetic pieces around your product, launch or message and perform them where your audience already is — malls, campuses, dealer meets, townhalls or office floors.",
             "For internal audiences we also create role plays, interactive scenes and themed presentations for townhalls, offsites and engagement days.",
@@ -285,6 +309,27 @@ LOGO_SVG = """<svg viewBox="0 0 200 200" role="img" aria-label="Vichar Manch log
 
 E = html.escape
 
+IMG_DIR = os.path.join(OUT, "assets", "img")
+
+
+def W(name):
+    """Serve a photo as WebP (about a third of the JPEG's size, same picture).
+    The .webp is made next to the .jpg the first time, and again if the .jpg changes.
+    Link previews (og:image) keep using the .jpg, which every app understands."""
+    src = os.path.join(IMG_DIR, name)
+    base, ext = os.path.splitext(name)
+    if ext.lower() not in (".jpg", ".jpeg", ".png"):
+        return name
+    dst = os.path.join(IMG_DIR, base + ".webp")
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        try:
+            from PIL import Image
+        except ImportError:  # Pillow not installed: keep the JPEG
+            return name
+        with Image.open(src) as im:
+            im.convert("RGB").save(dst, "WEBP", quality=80, method=6)
+    return base + ".webp"
+
 # =============================================================== LAYOUT ====
 
 
@@ -302,42 +347,106 @@ def nav_html(p, current):
     return "".join(lis)
 
 
-def page(filename, title, description, body, current=None, depth=0, og_image="bpcl-mumbai-refinery.jpg"):
-    p = "../" * depth
-    full_title = f"{title} | {NAME}" if title != NAME else f"{FULL_NAME} | Nukkad Natak & Corporate Theatre, Pan India"
-    url_path = "" if filename == "index.html" else filename
-    canonical = f'<link rel="canonical" href="{SITE_URL}/{url_path}">' if SITE_URL else ""
-    og_img = f"{SITE_URL}/assets/img/{og_image}" if SITE_URL else f"{p}assets/img/{og_image}"
-    ld = {
-        "@context": "https://schema.org", "@type": "PerformingGroup", "name": FULL_NAME,
-        "alternateName": NAME, "email": EMAIL, "telephone": [f"+91{d}" for d, _ in PHONES],
-        "areaServed": "India", "sameAs": [YOUTUBE],
-        "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN"},
-        "description": "Nukkad natak (street theatre) team for corporate safety, POSH, CSR, government and brand awareness campaigns across India.",
+ORG_ID = f"{SITE_URL}/#organization"
+SITE_ID = f"{SITE_URL}/#website"
+
+
+def org_schema():
+    """Who Vichar Manch is, for Google (one copy, referenced from every page)."""
+    return {
+        "@type": ["Organization", "PerformingGroup"], "@id": ORG_ID,
+        "name": FULL_NAME, "alternateName": [NAME, "Vichar Manch Nukkad Natak Team"],
+        "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/assets/img/logo.svg",
+        "image": f"{SITE_URL}/assets/img/industrial-team-work.jpg",
+        "email": EMAIL, "telephone": [f"+91{d}" for d, _ in PHONES],
+        "description": "Pan-India nukkad natak (street theatre) company with 150+ artists, performing corporate awareness, "
+                       "industrial safety, POSH, road safety, CSR, government and brand campaigns in Hindi, English and local languages.",
+        "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressRegion": "Delhi", "addressCountry": "IN"},
+        "location": [{"@type": "Place", "name": "Head office, Delhi",
+                      "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN"}},
+                     {"@type": "Place", "name": "Operations, Mumbai",
+                      "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN"}}],
+        "areaServed": {"@type": "Country", "name": "India"},
+        "knowsAbout": ["Nukkad natak", "Street theatre", "Corporate street plays", "Industrial safety awareness",
+                       "Workplace safety", "Behaviour based safety", "POSH awareness", "Road safety awareness",
+                       "Fire safety awareness", "CSR awareness campaigns", "Government awareness campaigns", "Brand activation"],
+        "contactPoint": [{"@type": "ContactPoint", "telephone": f"+91{d}", "contactType": "customer service",
+                          "areaServed": "IN", "availableLanguage": ["Hindi", "English"]} for d, _ in PHONES],
+        "sameAs": [YOUTUBE, INSTAGRAM, LINKEDIN],
     }
+
+
+def page(filename, title, description, body, current=None, depth=0, og_image="bpcl-mumbai-refinery.jpg",
+         seo_title=None, crumbs=None, schema=None):
+    """seo_title: text for the browser tab / Google result (defaults to the page title).
+    crumbs: [(name, filename), ...] after Home, for Google's breadcrumb trail.
+    schema: extra schema.org objects describing this page (Service, FAQPage, VideoObject ...)."""
+    p = "../" * depth
+    if seo_title:
+        full_title = f"{seo_title} | {NAME}"
+    else:
+        full_title = f"{title} | {NAME}" if title != NAME else f"{FULL_NAME} | Nukkad Natak & Corporate Theatre, Pan India"
+    url_path = "" if filename == "index.html" else filename
+    page_url = f"{SITE_URL}/{url_path}"
+    canonical = f'<link rel="canonical" href="{page_url}">' if SITE_URL else ""
+    og_img = f"{SITE_URL}/assets/img/{og_image}" if SITE_URL else f"{p}assets/img/{og_image}"
+    graph = [org_schema(),
+             {"@type": "WebSite", "@id": SITE_ID, "url": f"{SITE_URL}/", "name": NAME, "alternateName": FULL_NAME,
+              "publisher": {"@id": ORG_ID}, "inLanguage": "en-IN"}]
+    webpage = {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": full_title,
+               "description": description, "isPartOf": {"@id": SITE_ID}, "about": {"@id": ORG_ID},
+               "primaryImageOfPage": {"@type": "ImageObject", "url": og_img}, "inLanguage": "en-IN"}
+    if crumbs:
+        trail = [("Home", "index.html")] + crumbs
+        graph.append({"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n,
+             "item": f"{SITE_URL}/{'' if f == 'index.html' else f}"} for i, (n, f) in enumerate(trail)]})
+        webpage["breadcrumb"] = {"@id": f"{page_url}#breadcrumb"}
+    graph.append(webpage)
+    graph += schema or []
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    # start downloading the big hero photo straight away (it is the largest thing on screen)
+    import re
+    m = re.search(r"hero-bg\" style=\"background-image:url\('([^']+)'\)", body)
+    preload = f'<link rel="preload" as="image" href="{m.group(1)}" fetchpriority="high">' if m else ""
+    gtm_head = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+                "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+                "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+                f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
+    gtm_body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" '
+                'style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
     phones_footer = "".join(f'<li><a href="tel:+91{d}">{v}</a></li>' for d, v in PHONES)
     svc_footer = "".join(f'<li><a href="{p}services/{s["slug"]}.html">{E(s["nav"])}</a></li>' for s in SERVICES)
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
+{gtm_head}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(description)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {canonical}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{E(FULL_NAME)}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="{page_url}">
 <meta property="og:title" content="{E(full_title)}">
 <meta property="og:description" content="{E(description)}">
 <meta property="og:image" content="{og_img}">
+<meta property="og:image:alt" content="{E(NAME)} – nukkad natak performance">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" href="{p}assets/img/logo.svg" type="image/svg+xml">
+{preload}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/css/style.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
+{gtm_body}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
@@ -388,7 +497,7 @@ def hero(p, img, eyebrow, h1, lead, buttons, tags=None, crumbs=None, small=False
     tagline_html = f'<p class="hero-tagline">{E(tagline)}</p>' if tagline else ""
     classes = "hero" + (" page-hero" if small else "") + (" home-hero" if home else "")
     return f"""<section class="{classes}">
-  <div class="hero-bg" style="background-image:url('{p}assets/img/{img}')" aria-hidden="true"></div>
+  <div class="hero-bg" style="background-image:url('{p}assets/img/{W(img)}')" aria-hidden="true"></div>
   <div class="wrap">
     {crumb_html}<span class="eyebrow">{eyebrow}</span>
     <h1>{h1}</h1>
@@ -487,7 +596,7 @@ def gallery_block(p, photos, filters=False, captions=True):
     figs = []
     for i, (f, cap, sub, cat) in enumerate(photos):
         cls = "reveal wide" if (not filters and i == 0) else "reveal"
-        figs.append(f'<figure class="{cls}" data-cat="{cat}"><img src="{p}assets/img/{f}" alt="Vichar Manch team – {E(cap)}" loading="lazy">'
+        figs.append(f'<figure class="{cls}" data-cat="{cat}"><img src="{p}assets/img/{W(f)}" alt="Vichar Manch nukkad natak team – {E(cap)}: {E(sub)}" loading="lazy">'
                     + (f'<figcaption>{E(cap)}<small>{E(sub)}</small></figcaption>' if captions else '') + '</figure>')
     filt = ""
     if filters:
@@ -511,7 +620,7 @@ FEATURED_PROJECT = {
 def project_card(p):
     f = FEATURED_PROJECT
     return f"""<article class="project-card reveal" tabindex="0" role="button" aria-label="View photo: {E(f['title'])}">
-  <div class="project-img"><img src="{p}assets/img/{f['img']}" alt="{E(f['alt'])}" loading="lazy" width="1440" height="1080"></div>
+  <div class="project-img"><img src="{p}assets/img/{W(f['img'])}" alt="{E(f['alt'])}" loading="lazy" width="1440" height="1080"></div>
   <div class="project-body">
     <span class="project-cat">{E(f['category'])}</span>
     <h3>{E(f['title'])}</h3>
@@ -562,6 +671,26 @@ def cta_block(p, title="Planning a safety week or awareness campaign?", text="")
   <div class="btn-row">{contact_buttons(p)}<a class="btn btn-ghost" href="{p}contact.html">Send an enquiry</a></div>
 </div></section>"""
 
+def faq_schema(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def video_schema():
+    """VideoObject entries for the Videos page, so Google can list them in video results."""
+    out = []
+    for v in VIDEO_LIST:
+        vid = youtube_id(v["url"])
+        if not v.get("uploaded"):
+            continue  # Google needs an upload date; skip until one is added
+        out.append({"@type": "VideoObject", "@id": f"{SITE_URL}/videos.html#{vid}", "name": v["title"],
+                    "description": v["about"], "uploadDate": v["uploaded"], "duration": v.get("duration"),
+                    "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
+                    "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+                    "embedUrl": f"https://www.youtube.com/embed/{vid}", "publisher": {"@id": ORG_ID}})
+    return out
+
+
 # =============================================================== PAGES =====
 
 
@@ -587,7 +716,7 @@ def build_home():
     <p class="statement">We don't just perform stories; we bring ideas to life, give voices to important issues, and use theatre as a medium to create meaningful change.</p>
     <a class="btn btn-maroon" href="{p}about.html">More about us</a>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/industrial-team-work.jpg" alt="Vichar Manch artists on a factory floor beside a safety and quality vision-statement banner" loading="lazy">
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("industrial-team-work.jpg")}" alt="Vichar Manch artists on a factory floor beside a safety and quality vision-statement banner" loading="lazy">
     <div class="badge"><b>150+</b>artists, Pan India</div></div>
 </div></section>"""
     body += f"""<section class="section alt"><div class="wrap">
@@ -618,8 +747,9 @@ def build_home():
 </div></section>"""
     body += cta_block(p)
     return page("index.html", NAME,
-                "Vichar Manch is a Pan-India nukkad natak team with 150+ artists. Workplace safety, road safety, POSH, CSR, government and brand awareness street plays in Hindi, English and local languages.",
-                body, current="index.html")
+                "Vichar Manch is a Pan-India nukkad natak company with 150+ artists: corporate street plays for industrial safety, POSH, road safety, CSR and government awareness campaigns.",
+                body, current="index.html", og_image="industrial-team-work.jpg",
+                seo_title="Corporate Nukkad Natak & Street Theatre Company in India")
 
 
 def build_about():
@@ -644,7 +774,7 @@ def build_about():
     <p>With our head office in Delhi and operations in Mumbai, we have a strong Pan-India presence: <b>150+ trained artists across 150+ cities</b>. Our network includes experienced actors, writers and directors who create performances around each client’s specific requirements.</p>
     <p>Our name says what we do — <i>vichar</i> means thought, <i>manch</i> means stage. We put the ideas that matter on a stage where everyone can see them.</p>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/nsdl-1.jpg" alt="Vichar Manch team at NSDL" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("nsdl-1.jpg")}" alt="Vichar Manch team at NSDL" loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section dark"><div class="wrap split reverse">
   <div class="reveal">
@@ -654,7 +784,7 @@ def build_about():
     <p>A nukkad natak is different. The audience stands in a circle, close to the actors. They laugh, they recognise their colleagues and themselves in the characters, and they see the consequence of a bad decision play out in front of them. That emotional connection is what changes behaviour.</p>
     <ul class="checks"><li>Reaches every level — from senior managers to contract workers</li><li>Works in any language and any literacy level</li><li>Starts conversations that continue after the show</li></ul>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/plant-hall-performance-4.jpg" alt="Plant workers standing in a circle around a Vichar Manch performance" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("plant-hall-performance-4.jpg")}" alt="Plant workers standing in a circle around a Vichar Manch performance" loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section"><div class="wrap">
   {section_head("Our strengths", "Why organisations choose Vichar Manch")}
@@ -670,8 +800,9 @@ def build_about():
 </div></section>"""
     body += cta_block(p, "Let’s plan your next campaign together")
     return page("about.html", "About Us",
-                "About Vichar Manch, a Delhi and Mumbai based nukkad natak team with 150+ artists across 150+ cities, creating custom awareness plays for corporates, government and NGOs.",
-                body, current="about.html", og_image="team-dhol.jpg")
+                "About Vichar Manch, a professional nukkad natak group from Delhi and Mumbai with 150+ artists across 150+ cities, creating custom awareness plays for corporates, government and NGOs.",
+                body, current="about.html", og_image="team-dhol.jpg",
+                seo_title="About Us – Nukkad Natak Group in Delhi & Mumbai", crumbs=[("About Us", "about.html")])
 
 
 def build_services():
@@ -701,8 +832,13 @@ def build_services():
 </div></section>"""
     body += cta_block(p)
     return page("services.html", "Services",
-                "Nukkad natak services: plant and mine safety plays, road safety and contractor awareness, behavioural safety, POSH and corporate awareness, CSR and government campaigns, brand promotions.",
-                body, current="services.html", og_image="john-cockerill.jpg")
+                "Nukkad natak services across India: industrial safety plays, road safety and contractor awareness, behaviour based safety, POSH awareness, CSR and government campaigns, brand promotions.",
+                body, current="services.html", og_image="john-cockerill.jpg",
+                seo_title="Nukkad Natak Services – Safety, POSH & CSR Street Plays",
+                crumbs=[("Services", "services.html")],
+                schema=[faq_schema(FAQ), {"@type": "ItemList", "name": "Vichar Manch services", "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": sv["title"], "url": f"{SITE_URL}/services/{sv['slug']}.html"}
+                    for i, sv in enumerate(SERVICES)]}])
 
 
 def build_service(s):
@@ -717,7 +853,7 @@ def build_service(s):
     body = hero(p, s["img"], "Our service", E(s["title"]), E(s["short"]), contact_buttons(p), crumbs=crumbs, small=True)
     body += f"""<section class="section"><div class="wrap split">
   <div class="reveal"><span class="kicker">Overview</span><h2>Why this works</h2>{intro}</div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{s['img']}" alt="Vichar Manch – {E(s['title'])}" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W(s['img'])}" alt="{E(s['title'])} – Vichar Manch nukkad natak" loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section alt"><div class="wrap">
   <div class="grid grid-2">
@@ -750,7 +886,14 @@ def build_service(s):
   <div class="grid grid-3">{other_cards}</div>
 </div></section>"""
     body += cta_block(p, "Ready to plan this for your teams?")
-    return page(f"services/{s['slug']}.html", s["title"], s["seo"], body, current="services.html", depth=1, og_image=s["img"])
+    service_ld = {"@type": "Service", "@id": f"{SITE_URL}/services/{s['slug']}.html#service", "name": s["title"],
+                  "serviceType": s.get("seo_title", s["title"]), "description": s["seo"],
+                  "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "India"},
+                  "availableLanguage": ["Hindi", "English"], "image": f"{SITE_URL}/assets/img/{s['img']}",
+                  "keywords": ", ".join(s["topics"])}
+    return page(f"services/{s['slug']}.html", s["title"], s["seo"], body, current="services.html", depth=1, og_image=s["img"],
+                seo_title=s.get("seo_title"), crumbs=[("Services", "services.html"), (s["nav"], f"services/{s['slug']}.html")],
+                schema=[service_ld])
 
 
 def build_clients():
@@ -776,7 +919,8 @@ def build_clients():
     body += cta_block(p, "Join the organisations that trust Vichar Manch")
     return page("clients.html", "Clients",
                 "Vichar Manch clients include Tata, HPCL, BPCL, Yes Bank, Asian Paints, NSDL, Aditya Birla Group, Häfele, Hero, John Cockerill, Seamex and Hindustan Platinum, plus Delhi Government and Government of India campaigns.",
-                body, current="clients.html", og_image="hafele.jpg")
+                body, current="clients.html", og_image="hafele.jpg",
+                seo_title="Our Clients – Corporate Nukkad Natak Across India", crumbs=[("Clients", "clients.html")])
 
 
 def build_gallery():
@@ -798,8 +942,9 @@ def build_gallery():
 </div></section>"""
     body += cta_block(p)
     return page("gallery.html", "Our Work – Photos & Videos",
-                "Photos and videos of Vichar Manch nukkad natak performances for BPCL, Hindustan Platinum, John Cockerill, Häfele, Aditya Birla Group, NSDL and public awareness campaigns.",
-                body, current="gallery.html", og_image="nsdl-1.jpg")
+                "Photos and videos of Vichar Manch nukkad natak and corporate street theatre for BPCL, Hindustan Platinum, John Cockerill, Häfele, Aditya Birla Group, NSDL and public awareness campaigns.",
+                body, current="gallery.html", og_image="nsdl-1.jpg",
+                seo_title="Our Work – Nukkad Natak Photos & Videos", crumbs=[("Our Work", "gallery.html")])
 
 
 def build_videos():
@@ -814,8 +959,10 @@ def build_videos():
 </div></section>"""
     body += cta_block(p)
     return page("videos.html", "Videos",
-                "Watch Vichar Manch nukkad natak videos: POSH awareness plays for Aditya Birla Group, Hindustan Platinum and John Cockerill, women safety, cleanliness and more.",
-                body, current="videos.html", og_image="stage-performance-1.jpg")
+                "Watch Vichar Manch nukkad natak videos: POSH awareness plays for Aditya Birla Group, Hindustan Platinum and John Cockerill, women safety, Swachhta cleanliness and more.",
+                body, current="videos.html", og_image="stage-performance-1.jpg",
+                seo_title="Nukkad Natak Videos – POSH, Safety & Awareness Street Plays", crumbs=[("Videos", "videos.html")],
+                schema=video_schema())
 
 
 def build_contact():
@@ -833,7 +980,7 @@ def build_contact():
       <li><span class="ic">{icon("phone")}</span><div class="phones"><b>Call us</b>{phone_links}</div></li>
       <li><span class="ic">{icon("mail")}</span><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
       <li><span class="ic">{icon("pin")}</span><div><b>Locations</b><span style="font-weight:600;font-size:1.08rem">Head office: Delhi<br>Operations: Mumbai<br>Performing Pan India</span></div></li>
-      <li><span class="ic">{icon("play")}</span><div><b>YouTube</b><a href="{YOUTUBE}" target="_blank" rel="noopener">@Vicharmanchnukkadteam</a></div></li>
+      <li><span class="ic">{icon("play")}</span><div><b>YouTube</b><a href="{YOUTUBE}" target="_blank" rel="noopener">{YOUTUBE_HANDLE}</a></div></li>
     </ul>
   </div>
   <form class="form reveal" id="enquiry" data-wa="{WHATSAPP}" data-email="{EMAIL}" novalidate>
@@ -860,34 +1007,67 @@ def build_contact():
   {faq_block(FAQ)}
 </div></section>"""
     return page("contact.html", "Contact Us",
-                f"Contact Vichar Manch for nukkad natak and corporate awareness plays anywhere in India. Call {' or '.join(v for _, v in PHONES)}, or email {EMAIL}.",
-                body, current="contact.html", og_image="aditya-birla-seamex.jpg")
+                f"Book a nukkad natak or corporate awareness play anywhere in India. Call Vichar Manch on {' or '.join(v for _, v in PHONES)}, or email {EMAIL}.",
+                body, current="contact.html", og_image="aditya-birla-seamex.jpg",
+                seo_title="Contact Us – Book a Nukkad Natak Anywhere in India", crumbs=[("Contact", "contact.html")],
+                schema=[{"@type": "ContactPage", "@id": f"{SITE_URL}/contact.html#contact", "url": f"{SITE_URL}/contact.html",
+                         "name": "Contact Vichar Manch", "about": {"@id": ORG_ID}}])
 
 
 def write(rel, content):
+    """Write a file under site/. Returns True if its content changed."""
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    old = None
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    if old == content:
+        return False
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
     print("wrote", rel)
+    return True
+
+
+def old_lastmods():
+    """lastmod dates from the previous sitemap, so unchanged pages keep their date."""
+    import re
+    path = os.path.join(OUT, "sitemap.xml")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        xml = f.read()
+    return dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", xml))
 
 
 def main():
-    write("index.html", build_home())
-    write("about.html", build_about())
-    write("services.html", build_services())
-    for s in SERVICES:
-        write(f"services/{s['slug']}.html", build_service(s))
-    write("clients.html", build_clients())
-    write("gallery.html", build_gallery())
-    write("videos.html", build_videos())
-    write("contact.html", build_contact())
+    import datetime
+    import re
+    pages = {  # every page that is built goes into the sitemap automatically
+        "index.html": build_home(), "about.html": build_about(), "services.html": build_services(),
+        **{f"services/{s['slug']}.html": build_service(s) for s in SERVICES},
+        "clients.html": build_clients(), "gallery.html": build_gallery(),
+        "videos.html": build_videos(), "contact.html": build_contact(),
+    }
+    changed = {rel: write(rel, html_) for rel, html_ in pages.items()}
+    if GOOGLE_VERIFY_FILE:  # Search Console ownership check; not a page, so not in the sitemap
+        write(GOOGLE_VERIFY_FILE, f"google-site-verification: {GOOGLE_VERIFY_FILE}")
     if SITE_URL:
-        pages = ["index.html", "about.html", "services.html", "clients.html", "gallery.html", "videos.html", "contact.html"] + \
-                [f"services/{s['slug']}.html" for s in SERVICES]
-        urls = "".join(f"<url><loc>{SITE_URL}/{'' if pg == 'index.html' else pg}</loc></url>" for pg in pages)
-        write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-        write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+        today = datetime.date.today().isoformat()
+        prev = old_lastmods()
+        urls = []
+        for rel, html_ in pages.items():
+            loc = f"{SITE_URL}/{'' if rel == 'index.html' else rel}"
+            lastmod = today if changed[rel] or loc not in prev else prev[loc]
+            # photos on the page, so they can show up in Google Images
+            imgs = dict.fromkeys(re.findall(r'assets/img/([\w-]+\.(?:webp|jpg))', html_))
+            img_xml = "".join(f"<image:image><image:loc>{SITE_URL}/assets/img/{i}</image:loc></image:image>" for i in imgs)
+            urls.append(f"<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>{img_xml}</url>")
+        write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+              'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
+        write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
 
 if __name__ == "__main__":
