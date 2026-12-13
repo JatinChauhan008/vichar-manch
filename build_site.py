@@ -10,6 +10,7 @@ here updates the whole site.
 import html
 import json
 import os
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -22,12 +23,23 @@ PHONES = [  # (digits for links, display)
     ("8169184646", "+91 81691 84646"),
     ("8796257902", "+91 87962 57902"),
 ]
-WHATSAPP = "918169184646"  # number used by WhatsApp buttons & enquiry form
+# ---- Social media & WhatsApp: the ONE place to edit (#23) --------------------
+# Every social icon on the site (header menu, homepage, contact page, footer),
+# the floating WhatsApp button and the search-engine data read from here.
+WHATSAPP = "918169184646"  # WhatsApp Business number, country code first, digits only
+WHATSAPP_MESSAGE = ("Hello Vichar Manch, I visited your website and would like to know more about "
+                    "your Corporate Nukkad Natak and Awareness Campaign services.")
 YOUTUBE = "https://www.youtube.com/@Vicharmanchnukkadnatakteam"
-YOUTUBE_HANDLE = "@" + YOUTUBE.rsplit("@", 1)[1]
-# Official social profiles (#23). Used in the search-engine data on every page.
 INSTAGRAM = "https://www.instagram.com/vicharmanch04/"
-LINKEDIN = "https://www.linkedin.com/company/145587917/"
+LINKEDIN = "https://www.linkedin.com/company/145587917/"  # public page, not the /admin/ dashboard link
+YOUTUBE_HANDLE = "@" + YOUTUBE.rsplit("@", 1)[1]
+WHATSAPP_URL = f"https://wa.me/{WHATSAPP}?text={urllib.parse.quote(WHATSAPP_MESSAGE)}"
+SOCIALS = [  # (icon, label, url) in display order
+    ("instagram", "Instagram", INSTAGRAM),
+    ("linkedin", "LinkedIn", LINKEDIN),
+    ("youtube", "YouTube", YOUTUBE),
+    ("whatsapp", "WhatsApp", WHATSAPP_URL),
+]
 SITE_URL = "https://vicharmanchnukkadnatak.in"  # the live address (custom domain on GitHub Pages)
 
 # ---- Google -----------------------------------------------------------------
@@ -299,6 +311,29 @@ def icon(name, cls=""):
 
 WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>')
 
+# Filled brand marks for the social links (#23). Drawn in currentColor.
+BRAND_ICONS = {
+    "instagram": '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 7.7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z"/>',
+    "linkedin": '<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/>',
+    "youtube": '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>',
+    "whatsapp": '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zM12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0z"/>',
+}
+
+
+def brand_icon(name):
+    return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{BRAND_ICONS[name]}</svg>'
+
+
+def social_links(cls="", labels=False):
+    """The four official profiles as icon links. labels=True also shows the platform name."""
+    items = "".join(
+        f'<li><a class="social-{key}" href="{E(url)}" target="_blank" rel="noopener noreferrer" '
+        f'aria-label="{NAME} on {label} (opens in a new tab)">{brand_icon(key)}'
+        f'{f"<span>{label}</span>" if labels else ""}</a></li>'
+        for key, label, url in SOCIALS)
+    return f'<ul class="social {cls}">{items}</ul>'
+
+
 LOGO_SVG = """<svg viewBox="0 0 200 200" role="img" aria-label="Vichar Manch logo">
 <circle cx="100" cy="100" r="98" fill="#2b2b2e"/>
 <path d="M78 28c-30 0-54 22-54 50 0 14 6 27 16 36l-10 22 26-12c7 3 14 4 22 4 30 0 54-22 54-50S108 28 78 28z" fill="#fbe6e3"/>
@@ -454,6 +489,7 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
       {nav_html(p, current)}
+      <li class="menu-social"><span>Follow us</span>{social_links()}</li>
     </ul>
   </div>
 </header>
@@ -466,7 +502,6 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
       <div>
         <a class="brand" href="{p}index.html">{LOGO_SVG}<span><span class="brand-name">Vichar Manch</span><span class="brand-sub">The Nukkad Natak Team</span></span></a>
         <p>Theatre-led awareness for corporates, plants, government and NGOs. Head office in Delhi, operations in Mumbai, performing across India.</p>
-        <p><a href="{YOUTUBE}" target="_blank" rel="noopener">▶ Watch us on YouTube</a></p>
       </div>
       <div><h4>Services</h4><ul>{svc_footer}</ul></div>
       <div><h4>Explore</h4><ul>
@@ -475,11 +510,18 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
       <div><h4>Get in touch</h4><ul>{phones_footer}
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Delhi · Mumbai · Pan India</li></ul></div>
     </div>
+    <div class="foot-follow">
+      <div>
+        <h4>Follow Vichar Manch</h4>
+        <p>Connect with us on social media to explore our latest corporate performances, street theatre activities, industrial safety awareness programs, POSH awareness campaigns, and CSR initiatives.</p>
+      </div>
+      {social_links("social-lg")}
+    </div>
     <div class="foot-bottom"><span>© <span id="year">2026</span> {FULL_NAME}</span></div>
   </div>
 </footer>
 <a class="float-call" href="tel:+91{PHONES[0][0]}" aria-label="Call Vichar Manch">{icon("phone")}</a>
-<a class="float-wa" href="https://wa.me/{WHATSAPP}?text={E('Hello Vichar Manch, I would like to know more about your nukkad natak performances.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_SVG}</a>
+<a class="float-wa" href="{E(WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer" aria-label="Chat with {NAME} on WhatsApp (opens in a new tab)">{WA_SVG}</a>
 <script src="{p}assets/js/main.js" defer></script>
 </body>
 </html>
@@ -512,7 +554,7 @@ def hero(p, img, eyebrow, h1, lead, buttons, tags=None, crumbs=None, small=False
 def contact_buttons(p, light=True):
     ghost = "btn-ghost" if light else "btn-ghost-dark"
     return (f'<a class="btn btn-gold" href="tel:+91{PHONES[0][0]}">{icon("phone")}Call {PHONES[0][1]}</a>'
-            f'<a class="btn {ghost}" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icon("mail")}WhatsApp us</a>')
+            f'<a class="btn {ghost}" href="{E(WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer">{icon("mail")}WhatsApp us</a>')
 
 
 def stats_block():
@@ -664,6 +706,17 @@ def faq_block(items):
     return '<div class="faq">' + "".join(f'<details class="reveal"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items) + "</div>"
 
 
+def follow_block():
+    return f"""<section class="section alt follow"><div class="wrap follow-inner reveal">
+  <div>
+    <span class="kicker">Follow Vichar Manch</span>
+    <h2>See our latest performances</h2>
+    <p>New plays, safety weeks, POSH sessions and CSR campaigns from across India, on Instagram, LinkedIn and YouTube. Or message us on WhatsApp.</p>
+  </div>
+  {social_links("social-lg social-light", labels=True)}
+</div></section>"""
+
+
 def cta_block(p, title="Planning a safety week or awareness campaign?", text=""):
     text_html = f"<p>{text}</p>" if text else ""
     return f"""<section class="cta"><div class="wrap">
@@ -745,6 +798,7 @@ def build_home():
   {section_head("How we work", "From your brief to a live performance")}
   {steps_block()}
 </div></section>"""
+    body += follow_block()
     body += cta_block(p)
     return page("index.html", NAME,
                 "Vichar Manch is a Pan-India nukkad natak company with 150+ artists: corporate street plays for industrial safety, POSH, road safety, CSR and government awareness campaigns.",
@@ -980,8 +1034,12 @@ def build_contact():
       <li><span class="ic">{icon("phone")}</span><div class="phones"><b>Call us</b>{phone_links}</div></li>
       <li><span class="ic">{icon("mail")}</span><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
       <li><span class="ic">{icon("pin")}</span><div><b>Locations</b><span style="font-weight:600;font-size:1.08rem">Head office: Delhi<br>Operations: Mumbai<br>Performing Pan India</span></div></li>
-      <li><span class="ic">{icon("play")}</span><div><b>YouTube</b><a href="{YOUTUBE}" target="_blank" rel="noopener">{YOUTUBE_HANDLE}</a></div></li>
+      <li><span class="ic">{brand_icon("whatsapp")}</span><div><b>WhatsApp</b><a href="{E(WHATSAPP_URL)}" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a></div></li>
     </ul>
+    <div class="contact-social">
+      <b>Follow Vichar Manch</b>
+      {social_links("social-lg social-light", labels=True)}
+    </div>
   </div>
   <form class="form reveal" id="enquiry" data-wa="{WHATSAPP}" data-email="{EMAIL}" novalidate>
     <h3>Send an enquiry</h3>
