@@ -43,6 +43,7 @@ SOCIALS = [  # (icon, label, url) in display order
 SITE_URL = "https://vicharmanchnukkadnatak.in"  # the live address (custom domain on GitHub Pages)
 
 # ---- Google -----------------------------------------------------------------
+ELFSIGHT_APP_ID = ""  # Google Reviews widget (#30): the id from the Elfsight embed code. "" = off
 GTM_ID = "GTM-5HQBZFD5"  # Google Tag Manager container (#20); set GA4 up inside GTM. "" = off
 GOOGLE_VERIFY_FILE = "google7fe1259635d86cc8.html"  # Search Console ownership file (#19)
 
@@ -54,6 +55,7 @@ CLIENTS = [
     ("Yes Bank", "Banking"), ("Asian Paints", "Manufacturing"), ("NSDL", "Financial services"),
     ("Aditya Birla Group", "Conglomerate"), ("Häfele", "Hardware & fittings"), ("Hero", "Automotive"),
     ("John Cockerill", "Engineering"), ("Seamex", "Services"), ("Hindustan Platinum", "Precious metals"),
+    ("Swiss Re", ""), ("Inventia", ""),
 ]
 
 # ---- YouTube videos: the ONE list to edit (#18) -------------------------------
@@ -144,6 +146,18 @@ PHOTOS = [
     ("nsdl-1.jpg", "NSDL", "Corporate campaign", "corporate"),
     ("nsdl-2.jpg", "NSDL", "Corporate campaign", "corporate"),
     ("team-dhol.jpg", "The Vichar Manch team", "Ready to perform", "team"),
+    ("office-session-1.jpg", "", "", "team corporate"),
+    ("office-session-2.jpg", "", "", "performance corporate"),
+    ("office-session-3.jpg", "", "", "performance corporate"),
+    ("office-session-4.jpg", "", "", "performance corporate"),
+    ("office-session-5.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-1.jpg", "", "", "team corporate"),
+    ("courtyard-performance-2.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-3.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-4.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-5.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-6.jpg", "", "", "performance corporate"),
+    ("courtyard-performance-7.jpg", "", "", "performance corporate"),
 ]
 
 THEMES = ["Workplace Safety", "Road Safety", "POSH & Workplace Behaviour", "Cyber Awareness",
@@ -338,8 +352,8 @@ LOGO_SVG = """<svg viewBox="0 0 200 200" role="img" aria-label="Vichar Manch log
 <circle cx="100" cy="100" r="98" fill="#2b2b2e"/>
 <path d="M78 28c-30 0-54 22-54 50 0 14 6 27 16 36l-10 22 26-12c7 3 14 4 22 4 30 0 54-22 54-50S108 28 78 28z" fill="#fbe6e3"/>
 <path d="M78 35c-26 0-47 19-47 43 0 12 5 23 14 31l-6 15 17-8c7 3 14 5 22 5 26 0 47-19 47-43S104 35 78 35z" fill="none" stroke="#2b2b2e" stroke-width="1.6" stroke-dasharray="4 3"/>
-<text x="78" y="90" text-anchor="middle" font-family="'Baloo 2','Mukta',sans-serif" font-weight="800" font-size="36" fill="#1d1d1f" transform="rotate(-14 78 80)">विचार</text>
-<text x="130" y="162" text-anchor="middle" font-family="'Mukta',Arial,sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#f2c4bb">MANCH</text>
+<text x="78" y="90" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-weight="800" font-size="36" fill="#1d1d1f" transform="rotate(-14 78 80)">विचार</text>
+<text x="130" y="162" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-weight="800" font-size="23" letter-spacing="0" fill="#f2c4bb">MANCH</text>
 </svg>"""
 
 E = html.escape
@@ -442,7 +456,7 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     # start downloading the big hero photo straight away (it is the largest thing on screen)
     import re
-    m = re.search(r"hero-bg\" style=\"background-image:url\('([^']+)'\)", body)
+    m = re.search(r"(?:hero-bg\" style=\"background-image:url\('|hero-photo\"><img src=\")([^'\"]+)", body)
     preload = f'<link rel="preload" as="image" href="{m.group(1)}" fetchpriority="high">' if m else ""
     gtm_head = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
                 "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
@@ -474,9 +488,6 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" href="{p}assets/img/logo.svg" type="image/svg+xml">
 {preload}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/css/style.css">
 <script type="application/ld+json">{ld_json}</script>
 </head>
@@ -506,7 +517,7 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
       <div><h4>Services</h4><ul>{svc_footer}</ul></div>
       <div><h4>Explore</h4><ul>
         <li><a href="{p}about.html">About us</a></li><li><a href="{p}clients.html">Clients</a></li>
-        <li><a href="{p}gallery.html">Photos & videos</a></li><li><a href="{p}videos.html">Videos</a></li><li><a href="{p}contact.html">Contact</a></li></ul></div>
+        <li><a href="{p}gallery.html">Photos & videos</a></li><li><a href="{p}videos.html">Videos</a></li><li><a href="{p}contact.html">Contact</a></li><li><a href="{p}sitemap.html">Sitemap</a></li></ul></div>
       <div><h4>Get in touch</h4><ul>{phones_footer}
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Delhi · Mumbai · Pan India</li></ul></div>
     </div>
@@ -537,9 +548,13 @@ def hero(p, img, eyebrow, h1, lead, buttons, tags=None, crumbs=None, small=False
     paras = lead if isinstance(lead, list) else [lead]
     lead_html = "".join(f'<p class="lead">{t}</p>' for t in paras)
     tagline_html = f'<p class="hero-tagline">{E(tagline)}</p>' if tagline else ""
+    if home:  # the home photo is shown whole, beside the text (#25)
+        media = f'<div class="hero-photo"><img src="{p}assets/img/{W(img)}" alt="" width="1600" height="1200" fetchpriority="high"></div>'
+    else:
+        media = f'''<div class="hero-bg" style="background-image:url('{p}assets/img/{W(img)}')" aria-hidden="true"></div>'''
     classes = "hero" + (" page-hero" if small else "") + (" home-hero" if home else "")
     return f"""<section class="{classes}">
-  <div class="hero-bg" style="background-image:url('{p}assets/img/{W(img)}')" aria-hidden="true"></div>
+  {media}
   <div class="wrap">
     {crumb_html}<span class="eyebrow">{eyebrow}</span>
     <h1>{h1}</h1>
@@ -638,7 +653,7 @@ def gallery_block(p, photos, filters=False, captions=True):
     figs = []
     for i, (f, cap, sub, cat) in enumerate(photos):
         cls = "reveal wide" if (not filters and i == 0) else "reveal"
-        figs.append(f'<figure class="{cls}" data-cat="{cat}"><img src="{p}assets/img/{W(f)}" alt="Vichar Manch nukkad natak team – {E(cap)}: {E(sub)}" loading="lazy">'
+        figs.append(f'<figure class="{cls}" data-cat="{cat}"><img src="{p}assets/img/{W(f)}" alt="Vichar Manch nukkad natak team{f' – {E(cap)}: {E(sub)}' if cap else ''}" loading="lazy">'
                     + (f'<figcaption>{E(cap)}<small>{E(sub)}</small></figcaption>' if captions else '') + '</figure>')
     filt = ""
     if filters:
@@ -744,12 +759,31 @@ def video_schema():
     return out
 
 
+def build_sitemap_page():
+    """Readable sitemap (#22), made from existing page and service names."""
+    svc = lambda *slugs: [(f"services/{v['slug']}.html", v["title"]) for v in SERVICES if v["slug"] in slugs]
+    groups = [
+        ("Main Pages", [("index.html", "Home"), ("services.html", "Services"), ("clients.html", "Clients")]),
+        ("About Vichar Manch", [("about.html", "About")]),
+        ("Corporate Nukkad Natak Services", svc("brand-promotions-corporate-theatre")),
+        ("Industrial Safety & EHS Training", svc("plant-mine-safety-plays", "road-safety-contractor-awareness", "behavioural-safety")),
+        ("POSH Awareness Programs", svc("posh-corporate-awareness")),
+        ("CSR & Government Campaigns", svc("social-awareness-csr-government")),
+        ("Gallery", [("gallery.html", "Our Work"), ("videos.html", "Videos")]),
+        ("Contact Information", [("contact.html", "Contact")]),
+    ]
+    cards = "".join(f'<div class="card"><h2 style="font-size:1.3rem">{E(t)}</h2><ul class="checks">'
+                    + "".join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n in links) + "</ul></div>" for t, links in groups)
+    body = f'<section class="section"><div class="wrap"><h1>Sitemap</h1><div class="grid grid-3">{cards}</div></div></section>'
+    return page("sitemap.html", "Sitemap", "Sitemap", body, crumbs=[("Sitemap", "sitemap.html")])
+
+
 # =============================================================== PAGES =====
 
 
 def build_home():
     p = ""
-    body = hero(p, "industrial-team-work.jpg", "Nukkad Natak · Corporate Theatre · Pan India",
+    body = hero(p, "team-john-cockerill-lobby.jpg", "Nukkad Natak · Corporate Theatre · Pan India",
                 "Vichar Manch – <em>Where Thoughts Find a Voice.</em>",
                 ["We are a leading provider of professionally curated Nukkad Natak and Street Play performances across India, creating meaningful experiences that inform, engage, and inspire audiences.",
                  "We collaborate with corporates, NGOs, educational institutions, and government organizations to deliver powerful, customized performances that turn public spaces into platforms for awareness, dialogue, and positive social change.",
@@ -769,7 +803,7 @@ def build_home():
     <p class="statement">We don't just perform stories; we bring ideas to life, give voices to important issues, and use theatre as a medium to create meaningful change.</p>
     <a class="btn btn-maroon" href="{p}about.html">More about us</a>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{W("industrial-team-work.jpg")}" alt="Vichar Manch artists on a factory floor beside a safety and quality vision-statement banner" loading="lazy">
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("team-inventia.jpg")}" alt="Vichar Manch nukkad natak team" loading="lazy">
     <div class="badge"><b>150+</b>artists, Pan India</div></div>
 </div></section>"""
     body += f"""<section class="section alt"><div class="wrap">
@@ -784,6 +818,9 @@ def build_home():
   {section_head("Trusted by", "Organisations we have performed for", "From refineries and engineering sites to corporate offices and public campaigns.")}
   {clients_block(with_sector=False)}
 </div></section>"""
+    if ELFSIGHT_APP_ID:
+        body += (f'<section class="section"><div class="wrap"><script src="https://elfsightcdn.com/platform.js" async></script>'
+                 f'<div class="elfsight-app-{ELFSIGHT_APP_ID}" data-elfsight-app-lazy></div></div></section>')
     body += f"""<section class="section alt"><div class="wrap">
   {section_head("On the ground", "Glimpses from our campaigns")}
   {gallery_block(p, PHOTOS[:6])}
@@ -801,9 +838,9 @@ def build_home():
     body += follow_block()
     body += cta_block(p)
     return page("index.html", NAME,
-                "Vichar Manch is a Pan-India nukkad natak company with 150+ artists: corporate street plays for industrial safety, POSH, road safety, CSR and government awareness campaigns.",
+                "Vichar Manch provides Corporate Nukkad Natak, POSH Awareness, Industrial Safety Training, CSR Campaigns and Street Theatre Services across India.",
                 body, current="index.html", og_image="industrial-team-work.jpg",
-                seo_title="Corporate Nukkad Natak & Street Theatre Company in India")
+                seo_title="Corporate Nukkad Natak & Safety Awareness Company in India")
 
 
 def build_about():
@@ -1107,6 +1144,7 @@ def main():
         **{f"services/{s['slug']}.html": build_service(s) for s in SERVICES},
         "clients.html": build_clients(), "gallery.html": build_gallery(),
         "videos.html": build_videos(), "contact.html": build_contact(),
+        "sitemap.html": build_sitemap_page(),
     }
     changed = {rel: write(rel, html_) for rel, html_ in pages.items()}
     if GOOGLE_VERIFY_FILE:  # Search Console ownership check; not a page, so not in the sitemap
