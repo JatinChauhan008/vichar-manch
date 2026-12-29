@@ -26,6 +26,13 @@ Preview locally:
 python -m http.server 8765 --directory site
 ```
 
+## Adding a page
+
+Add an entry to `LANDING` (or `SERVICES`) in `build_site.py` and run the build. The page is
+added to `sitemap.xml` automatically. A new `LANDING` entry also appears on the home and
+services pages and on `sitemap.html`, under its `group` (a new group name must be added in
+`build_sitemap_page`).
+
 ## GitHub Pages
 
 All links in `site/` are relative, so the site works at the project URL
