@@ -170,7 +170,8 @@ SERVICES = [
         "title": "Plant & Mine Safety Plays",
         "nav": "Plant & Mine Safety",
         "icon": "helmet",
-        "img": "john-cockerill.jpg",
+        "img": "john-cockerill.jpg",  # page header
+        "img2": "plant-floor-quality-campaign.jpg",  # beside the overview
         "short": "Working at height, confined space, LOTO, vehicle movement, fire safety, housekeeping and PPE — acted out where the risk actually lives.",
         "seo_title": "Industrial Safety Nukkad Natak – Plant & Mine Safety Plays",
         "seo": "Industrial safety nukkad natak for plants, mines and factories: working at height, confined space, LOTO, fire safety and PPE awareness street plays across India.",
@@ -189,7 +190,8 @@ SERVICES = [
         "title": "Road Safety & Contractor Awareness",
         "nav": "Road Safety & Contractors",
         "icon": "truck",
-        "img": "bpcl-mumbai-refinery.jpg",
+        "img": "bpcl-mumbai-refinery.jpg",  # page header
+        "img2": "team-with-client-staff-2.jpg",  # beside the overview
         "short": "Safe loading and unloading, driving discipline and site rules for contract workers, drivers and transporters.",
         "seo_title": "Road Safety Nukkad Natak & Contractor Safety Awareness",
         "seo": "Road safety nukkad natak and contractor safety awareness for drivers, transporters and contract workers at plants, refineries and logistics sites in India.",
@@ -207,7 +209,8 @@ SERVICES = [
         "title": "Behavioural Safety Plays",
         "nav": "Behavioural Safety",
         "icon": "hand",
-        "img": "plant-hall-performance-1.jpg",
+        "img": "plant-hall-performance-1.jpg",  # page header
+        "img2": "plant-hall-performance-4.jpg",  # beside the overview
         "short": "Stop-work authority, near-miss reporting, speaking up and looking out for co-workers.",
         "seo_title": "Behaviour Based Safety (BBS) Plays – Safety Culture Theatre",
         "seo": "Behaviour based safety (BBS) theatre: stop-work authority, near-miss reporting and speaking-up safety culture plays for industrial and corporate teams.",
@@ -225,7 +228,8 @@ SERVICES = [
         "title": "POSH & Corporate Awareness",
         "nav": "POSH & Corporate Awareness",
         "icon": "shield",
-        "img": "aditya-birla-seamex.jpg",
+        "img": "aditya-birla-seamex.jpg",  # page header
+        "img2": "hafele-lean-corner.jpg",  # beside the overview
         "short": "POSH, workplace behaviour, values, cyber, financial and vigilance awareness for offices and plants.",
         "seo_title": "POSH Awareness Nukkad Natak & Corporate Awareness Programs",
         "seo": "POSH awareness nukkad natak and corporate awareness programs on workplace harassment, behaviour, values, cyber safety and vigilance for employees.",
@@ -246,7 +250,8 @@ SERVICES = [
         "title": "Social Awareness, CSR & Government Campaigns",
         "nav": "Social, CSR & Government",
         "icon": "megaphone",
-        "img": "team-dhol.jpg",
+        "img": "team-dhol.jpg",  # page header
+        "img2": "stage-event-audience.jpg",  # beside the overview
         "short": "Swachhta, water conservation, health, women safety and other public campaigns for government, CSR and NGOs.",
         "seo_title": "CSR, Government & Social Awareness Campaigns – Nukkad Natak",
         "seo": "CSR nukkad natak and government awareness campaigns for public, NGO and community programmes: Swachhta, Jal Sanrakshan, health, women safety and environment.",
@@ -265,7 +270,8 @@ SERVICES = [
         "title": "Brand Promotions & Corporate Theatre",
         "nav": "Brand Promotions & Corporate Theatre",
         "icon": "spark",
-        "img": "stage-performance-1.jpg",
+        "img": "stage-performance-1.jpg",  # page header
+        "img2": "asian-paints-stage.jpg",  # beside the overview
         "short": "Theatre-led brand activations, role plays, interactive shows and themed performances for events.",
         "seo_title": "Brand Promotion Street Plays & Corporate Theatre",
         "seo": "Brand promotion street plays, BTL theatre activations, corporate role plays and interactive performances for employee engagement activities.",
@@ -382,6 +388,26 @@ def W(name):
 # =============================================================== LAYOUT ====
 
 
+def photo_size(name):
+    """(width, height) of a photo's .webp, read from the file header."""
+    webp = W(name)
+    if not webp.endswith(".webp"):
+        raise SystemExit(f"{name} has no .webp version yet: run 'pip install pillow', then build again.")
+    with open(os.path.join(IMG_DIR, webp), "rb") as f:
+        h = f.read(30)
+    if h[12:16] == b"VP8X":
+        return int.from_bytes(h[24:27], "little") + 1, int.from_bytes(h[27:30], "little") + 1
+    if h[12:16] == b"VP8L":
+        bits = int.from_bytes(h[21:25], "little")
+        return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+    return int.from_bytes(h[26:28], "little") & 0x3FFF, int.from_bytes(h[28:30], "little") & 0x3FFF
+
+
+def dims(name):
+    """width/height attributes: the browser keeps the photo's shape and saves its space while loading."""
+    return 'width="%d" height="%d"' % photo_size(name)
+
+
 def nav_html(p, current):
     sub = "".join(f'<li><a href="{p}services/{s["slug"]}.html">{E(s["nav"])}</a></li>' for s in SERVICES)
     items = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
@@ -456,7 +482,7 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     # start downloading the big hero photo straight away (it is the largest thing on screen)
     import re
-    m = re.search(r"(?:hero-bg\" style=\"background-image:url\('|hero-photo\"><img src=\")([^'\"]+)", body)
+    m = re.search(r"hero-photo\"><img src=\"([^\"]+)", body)
     preload = f'<link rel="preload" as="image" href="{m.group(1)}" fetchpriority="high">' if m else ""
     gtm_head = ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
                 "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
@@ -471,6 +497,7 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
 <head>
 {gtm_head}
 <meta charset="utf-8">
+<script>if(location.protocol.indexOf("http")===0&&/\\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(description)}">
@@ -542,26 +569,25 @@ def page(filename, title, description, body, current=None, depth=0, og_image="bp
 
 
 def hero(p, img, eyebrow, h1, lead, buttons, tags=None, crumbs=None, small=False, tagline=None, home=False):
-    """`lead` may be a string (one paragraph) or a list of paragraphs."""
+    """Text beside a whole, uncropped photo (photo below the text on phones and tablets).
+    `lead` may be a string (one paragraph) or a list of paragraphs."""
     tag_html = f'<ul class="hero-tags">{"".join(f"<li>{E(t)}</li>" for t in tags)}</ul>' if tags else ""
     crumb_html = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
     paras = lead if isinstance(lead, list) else [lead]
     lead_html = "".join(f'<p class="lead">{t}</p>' for t in paras)
     tagline_html = f'<p class="hero-tagline">{E(tagline)}</p>' if tagline else ""
-    if home:  # the home photo is shown whole, beside the text (#25)
-        media = f'<div class="hero-photo"><img src="{p}assets/img/{W(img)}" alt="" width="1600" height="1200" fetchpriority="high"></div>'
-    else:
-        media = f'''<div class="hero-bg" style="background-image:url('{p}assets/img/{W(img)}')" aria-hidden="true"></div>'''
     classes = "hero" + (" page-hero" if small else "") + (" home-hero" if home else "")
     return f"""<section class="{classes}">
-  {media}
-  <div class="wrap">
-    {crumb_html}<span class="eyebrow">{eyebrow}</span>
-    <h1>{h1}</h1>
-    {lead_html}
-    {tagline_html}
-    {tag_html}
-    <div class="btn-row">{buttons}</div>
+  <div class="wrap hero-grid">
+    <div class="hero-photo"><img src="{p}assets/img/{W(img)}" alt="" {dims(img)} fetchpriority="high"></div>
+    <div class="hero-text">
+      {crumb_html}<span class="eyebrow">{eyebrow}</span>
+      <h1>{h1}</h1>
+      {lead_html}
+      {tagline_html}
+      {tag_html}
+      <div class="btn-row">{buttons}</div>
+    </div>
   </div>
 </section>"""
 
@@ -651,9 +677,9 @@ def clients_block(with_sector=True, p=""):
 
 def gallery_block(p, photos, filters=False, captions=True):
     figs = []
-    for i, (f, cap, sub, cat) in enumerate(photos):
-        cls = "reveal wide" if (not filters and i == 0) else "reveal"
-        figs.append(f'<figure class="{cls}" data-cat="{cat}"><img src="{p}assets/img/{W(f)}" alt="Vichar Manch nukkad natak team{f' – {E(cap)}: {E(sub)}' if cap else ''}" loading="lazy">'
+    for f, cap, sub, cat in photos:
+        w, h = photo_size(f)  # --r (width / height) lets the CSS build even rows of whole photos
+        figs.append(f'<figure class="reveal" data-cat="{cat}" style="--r:{w / h:.3f}"><img src="{p}assets/img/{W(f)}" alt="Vichar Manch nukkad natak team{f' – {E(cap)}: {E(sub)}' if cap else ''}" width="{w}" height="{h}" loading="lazy">'
                     + (f'<figcaption>{E(cap)}<small>{E(sub)}</small></figcaption>' if captions else '') + '</figure>')
     filt = ""
     if filters:
@@ -803,7 +829,7 @@ def build_home():
     <p class="statement">We don't just perform stories; we bring ideas to life, give voices to important issues, and use theatre as a medium to create meaningful change.</p>
     <a class="btn btn-maroon" href="{p}about.html">More about us</a>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{W("team-inventia.jpg")}" alt="Vichar Manch nukkad natak team" loading="lazy">
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("team-inventia.jpg")}" alt="Vichar Manch nukkad natak team" {dims("team-inventia.jpg")} loading="lazy">
     <div class="badge"><b>150+</b>artists, Pan India</div></div>
 </div></section>"""
     body += f"""<section class="section alt"><div class="wrap">
@@ -865,7 +891,7 @@ def build_about():
     <p>With our head office in Delhi and operations in Mumbai, we have a strong Pan-India presence: <b>150+ trained artists across 150+ cities</b>. Our network includes experienced actors, writers and directors who create performances around each client’s specific requirements.</p>
     <p>Our name says what we do — <i>vichar</i> means thought, <i>manch</i> means stage. We put the ideas that matter on a stage where everyone can see them.</p>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{W("nsdl-1.jpg")}" alt="Vichar Manch team at NSDL" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("nsdl-1.jpg")}" alt="Vichar Manch team at NSDL" {dims("nsdl-1.jpg")} loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section dark"><div class="wrap split reverse">
   <div class="reveal">
@@ -875,7 +901,7 @@ def build_about():
     <p>A nukkad natak is different. The audience stands in a circle, close to the actors. They laugh, they recognise their colleagues and themselves in the characters, and they see the consequence of a bad decision play out in front of them. That emotional connection is what changes behaviour.</p>
     <ul class="checks"><li>Reaches every level — from senior managers to contract workers</li><li>Works in any language and any literacy level</li><li>Starts conversations that continue after the show</li></ul>
   </div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{W("plant-hall-performance-4.jpg")}" alt="Plant workers standing in a circle around a Vichar Manch performance" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W("plant-hall-performance-4.jpg")}" alt="Plant workers standing in a circle around a Vichar Manch performance" {dims("plant-hall-performance-4.jpg")} loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section"><div class="wrap">
   {section_head("Our strengths", "Why organisations choose Vichar Manch")}
@@ -944,7 +970,7 @@ def build_service(s):
     body = hero(p, s["img"], "Our service", E(s["title"]), E(s["short"]), contact_buttons(p), crumbs=crumbs, small=True)
     body += f"""<section class="section"><div class="wrap split">
   <div class="reveal"><span class="kicker">Overview</span><h2>Why this works</h2>{intro}</div>
-  <div class="photo-stack reveal"><img src="{p}assets/img/{W(s['img'])}" alt="{E(s['title'])} – Vichar Manch nukkad natak" loading="lazy"></div>
+  <div class="photo-stack reveal"><img src="{p}assets/img/{W(s['img2'])}" alt="{E(s['title'])} – Vichar Manch nukkad natak" {dims(s['img2'])} loading="lazy"></div>
 </div></section>"""
     body += f"""<section class="section alt"><div class="wrap">
   <div class="grid grid-2">
@@ -1109,6 +1135,18 @@ def build_contact():
                          "name": "Contact Vichar Manch", "about": {"@id": ORG_ID}}])
 
 
+def clean_urls(text):
+    """Drop ".html" (and "index.html") from the site's own addresses. The host serves
+    /about from about.html. Old .html links still work and are tidied in the browser."""
+    import re
+    def fix(m):
+        url = m.group(0)
+        url = re.sub(r"(^|/)index\.html(?=$|#|\?)", r"\1", url) or "./"
+        return re.sub(r"\.html(?=$|#|\?)", "", url)
+    text = re.sub(r'(?<=href=")(?![a-z]+:|//)[^"]+', fix, text)  # links between pages
+    return re.sub(re.escape(SITE_URL) + r'/[^"<\s]*', fix, text)  # canonical, sitemap, search data
+
+
 def write(rel, content):
     """Write a file under site/. Returns True if its content changed."""
     path = os.path.join(OUT, rel)
@@ -1146,6 +1184,7 @@ def main():
         "videos.html": build_videos(), "contact.html": build_contact(),
         "sitemap.html": build_sitemap_page(),
     }
+    pages = {rel: clean_urls(h) for rel, h in pages.items()}
     changed = {rel: write(rel, html_) for rel, html_ in pages.items()}
     if GOOGLE_VERIFY_FILE:  # Search Console ownership check; not a page, so not in the sitemap
         write(GOOGLE_VERIFY_FILE, f"google-site-verification: {GOOGLE_VERIFY_FILE}")
@@ -1154,7 +1193,7 @@ def main():
         prev = old_lastmods()
         urls = []
         for rel, html_ in pages.items():
-            loc = f"{SITE_URL}/{'' if rel == 'index.html' else rel}"
+            loc = clean_urls(f"{SITE_URL}/{rel}")
             lastmod = today if changed[rel] or loc not in prev else prev[loc]
             # photos on the page, so they can show up in Google Images
             imgs = dict.fromkeys(re.findall(r'assets/img/([\w-]+\.(?:webp|jpg))', html_))

@@ -26,6 +26,9 @@ Preview locally:
 python -m http.server 8765 --directory site
 ```
 
+Page links have no `.html`, which GitHub Pages resolves but `http.server` does not;
+in a local preview, add `.html` to the address by hand.
+
 ## GitHub Pages
 
 All links in `site/` are relative, so the site works at the project URL
